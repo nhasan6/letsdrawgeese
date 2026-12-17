@@ -1,0 +1,1 @@
+#drawing-pad { touch-action: none; width: min(90vw, 500px); aspect-ratio: 1; border: 1px solid #ccc; }
