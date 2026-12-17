@@ -5,6 +5,7 @@ let current = null; // stroke being drawn right now
 const canvas = document.getElementById("drawing-pad");
 const ctx = canvas.getContext("2d");
 const statusElement = document.getElementById("status");
+const submitButton = document.getElementById("submit-btn");
 
 // ==========================================
 // Drawing Functions
@@ -107,8 +108,8 @@ function clear() {
     redraw();
 }
 
-function submit() {
-    if (strokes.length == 0) {
+async function submit() {
+    if (strokes.length === 0) {
         statusElement.textContent = "Draw a goose first!";
         return;
     } 
@@ -117,16 +118,33 @@ function submit() {
         width: canvas.clientWidth,
         height: canvas.clientHeight,
     };
-    console.log(JSON.stringify(payload));
-    statusElement.textContent = "Thanks! Your goose has been submitted :)"
-
+    submitButton.disabled = true;               // prevent double submits
+    statusElement.textContent = "Saving…";
+    try {
+        const res = await fetch("/api/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({})); // in case the response body isn't JSON
+        if (res.ok && data.ok) {
+            clear();
+            statusElement.textContent = "Thanks! Your goose has been saved 🪿";
+        } else {
+            statusElement.textContent = data.error || "Couldn't save, please try again.";
+        } 
+    } catch {
+        statusElement.textContent = "Network error, please try again."; // offline, server down
+    } finally {
+        submitButton.disabled = false; // re-enable button after attempt
+    }
 }
 
 
 // Buttons
 document.getElementById("undo-btn").addEventListener("click", undo);
 document.getElementById("clear-btn").addEventListener("click", clear);
-document.getElementById("submit-btn").addEventListener("click", submit);
+submitButton.addEventListener("click", submit);
 
 setupCanvas();
 window.addEventListener("resize", setupCanvas); // rotating mobile device changes canvas dimensions

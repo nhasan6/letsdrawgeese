@@ -6,3 +6,4 @@ __pycache__/
 *-sa.json
 .vercel/
 .DS_Store
+.vercel
