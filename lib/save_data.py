@@ -2,9 +2,7 @@ import json, os
 from googleapiclient import discovery
 from google.oauth2 import service_account
 
-
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
-
 
 def _sheets_service():
     """Builds a sheets API client for the env service account"""
