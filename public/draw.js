@@ -11,6 +11,7 @@ const statusElement = document.getElementById("status");
 // ==========================================
 
 function drawSegment([x1, y1], [x2, y2]) {
+    /* Draws a stroke starting at (x1, y1) and ending at (x2, y2) */
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
@@ -25,6 +26,7 @@ function drawDot([x, y]) {
 }
 
 function redraw() {
+    /* Draws all the strokes in strokes to the canvas */
     ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
     for (const stroke of strokes) {
         drawDot(stroke[0]);
@@ -36,6 +38,7 @@ function redraw() {
 }
 
 function setupCanvas() {
+    /* Configurations for the HTML canvas object */
     const dpr = window.devicePixelRatio || 1; // device pixel ratio
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
