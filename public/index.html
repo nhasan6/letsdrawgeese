@@ -8,12 +8,20 @@
     <title>Let's Draw Geese</title>
 </head>
 <body>
-    <h1>Let's Draw Geese</h1>
-    <p>Data Collector for University of Waterloo WAT.ai's PenPal team!</p>
-    <button type="button" id="undo-btn">Undo</button>    
-    <button type="button" id="clear-btn">Clear</button>  
-    <button type="button" id="submit-btn">Submit</button>  
-    <canvas id="drawing-pad" aria-label="Drawing area"> </canvas>
-    <p id="status" role="status"></p>
+    <main>
+        <img src="img/goose.png" alt="" class="hero-goose" width="332" height="360">
+        <h1>Let's Draw Geese</h1>
+        <p class="subtitle">Data Collector for University of Waterloo WAT.ai's PenPal team!</p>
+        <canvas id="drawing-pad" aria-label="Drawing area"> </canvas>
+        <div class="toolbar">
+            <button type="button" id="undo-btn">Undo</button>
+            <button type="button" id="clear-btn">Clear</button>
+            <button type="button" id="submit-btn" class="primary">Submit</button>
+        </div>
+        <p id="status" role="status"></p>
+    </main>
+    <footer>
+        <a href="https://www.vecteezy.com/free-vector/canada-goose" target="_blank" rel="noopener">Canada Goose Vector by Vecteezy</a>
+    </footer>
 </body>
 </html>

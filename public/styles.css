@@ -1,1 +1,141 @@
-#drawing-pad { touch-action: none; width: min(90vw, 500px); aspect-ratio: 1; border: 1px solid #ccc; }
+/* ==========================================
+   Theme
+   ========================================== */
+:root {
+    --bg: #f6f4ef;            /* warm off-white page */
+    --surface: #ffffff;       /* canvas "paper" */
+    --text: #2b2b2b;          /* near-black ink */
+    --muted: #6b6b6b;         /* subtitle / secondary text */
+    --border: #d9d4ca;        /* soft warm gray */
+    --primary: #c2410c;       /* goose-beak orange */
+    --primary-hover: #9a3412;
+    --radius: 12px;
+    --canvas-size: min(90vw, 500px);
+}
+
+/* ==========================================
+   Layout
+   ========================================== */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.hero-goose {
+    width: 88px;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    margin: 0 0 0.25rem;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+/* ==========================================
+   Canvas
+   ========================================== */
+#drawing-pad {
+    touch-action: none;
+    width: var(--canvas-size);
+    aspect-ratio: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* ==========================================
+   Buttons
+   ========================================== */
+.toolbar {
+    display: flex;
+    gap: 0.75rem;
+    width: var(--canvas-size);
+    margin-top: 1rem;
+}
+
+.toolbar button { flex: 1; }
+
+button {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.05s;
+}
+
+button:hover { background: #efebe3; }
+button:active { transform: scale(0.97); }
+
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+button.primary {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+button.primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   Status
+   ========================================== */
+#status {
+    min-height: 1.5em; /* reserve space so layout doesn't jump */
+    margin-top: 1rem;
+    color: var(--muted);
+}
+
+/* ==========================================
+   Footer (image credit)
+   ========================================== */
+footer {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+footer a { color: inherit; }
